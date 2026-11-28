@@ -1,25 +1,25 @@
 {
   "name": "forge",
   "version": "0.3.5",
-  "description": "Skills for the Amigo forge CLI",
+  "description": "Skills for the Concurrence Forge CLI",
   "author": {
-    "name": "Amigo",
+    "name": "Concurrence",
     "email": "support@amigo.ai"
   },
   "repository": "https://github.com/concurrence-solutions/forge-skills",
-  "license": "MIT",
-  "keywords": ["amigo", "forge", "agents", "platform"],
+  "license": "Apache-2.0",
+  "keywords": ["concurrence", "forge", "agents", "platform"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Amigo Forge",
-    "shortDescription": "Build, validate, sync, and simulate Amigo agents with forge.",
-    "longDescription": "Skills for driving the Amigo forge CLI to design, build, validate, deploy, and simulation-test Amigo agents on the Platform.",
-    "developerName": "Amigo",
+    "displayName": "Concurrence Forge",
+    "shortDescription": "Build, validate, sync, and simulate Concurrence agents with forge.",
+    "longDescription": "Skills for driving the Concurrence Forge CLI to design, build, validate, deploy, and simulation-test Concurrence agents on the Platform.",
+    "developerName": "Concurrence",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
       "Validate my forge entity JSON before a platform push.",
-      "Build an Amigo agent and service with forge.",
+      "Build a Concurrence agent and service with forge.",
       "Run regression simulations before promoting a version-set."
     ],
     "brandColor": "#2563EB"

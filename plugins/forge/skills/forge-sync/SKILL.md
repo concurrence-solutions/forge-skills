@@ -1,11 +1,11 @@
 ---
 name: forge-sync
-description: The read/edit/validate/deploy loop that keeps local forge entity JSON in sync with the Amigo Platform, entirely via `forge platform ...`. Use when a forge binary is on PATH and the project has .env.platform.* files or a local/<env>/entity_data tree, and the user asks to read remote entities down (`forge platform <entity> get`), deploy/publish/push their changes up (`forge platform push`, dry-run then --apply), review a dry-run plan before applying, or reconcile local JSON with the Platform including the local/<env>/.platform_id_map.json local-to-Platform UUID map. Platform-only; no legacy backend.
+description: Sync local Forge entity JSON with a Concurrence workspace. Use when an engineer wants to read remote entities, edit a local entity_data tree, reconcile its ID map, inspect a dry-run plan, or deploy changes using forge platform push. Requires the Forge CLI and a configured Platform environment.
 ---
 
 # Forge Sync
 
-The round-trip loop between local entity JSON and the Amigo Platform, run entirely through `forge platform ...`: read remote state down, edit files locally, validate, then deploy changes back up with `forge platform push`.
+The round-trip loop between local entity JSON and the Concurrence Platform, run entirely through `forge platform ...`: read remote state down, edit files locally, validate, then deploy changes back up with `forge platform push`.
 
 ## When to use
 

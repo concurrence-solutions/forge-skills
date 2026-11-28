@@ -1,11 +1,11 @@
 ---
 name: forge-simulate
-description: Regression-test, simulate, and smoke-test an Amigo agent before release, then prove parity and gate the cutover on the Amigo Platform (Go forge binary). Use when the user asks to run sims or regression sims against a service, simulate conversations, replay/step through controlled turns, inspect a simulation session, view the coverage graph, prove parity before promoting a version-set, compare a candidate version-set to release, or make a GO/NO-GO or rollback decision; when a forge binary is on PATH and a service has a release version-set. Synthetic data only.
+description: Regression-test, simulate, and smoke-test a Concurrence agent before release, then prove parity and gate the cutover on the Concurrence Platform (Go forge binary). Use when the user asks to run sims or regression sims against a service, simulate conversations, replay/step through controlled turns, inspect a simulation session, view the coverage graph, prove parity before promoting a version-set, compare a candidate version-set to release, or make a GO/NO-GO or rollback decision; when a forge binary is on PATH and a service has a release version-set. Synthetic data only.
 ---
 
 # Forge Simulate
 
-The regression / eval + parity-gate + rollback step: prove parity before cutover, keep the fallback, and define the rollback. Every command is `forge platform ...` against the Amigo Platform host set by `PLATFORM_API_URL` in `.env.platform.<env>` (for example `platform.api-staging.concurrence.com` for staging, `platform.api-us.concurrence.com` for US production).
+The regression / eval + parity-gate + rollback step: prove parity before cutover, keep the fallback, and define the rollback. Every command is `forge platform ...` against the Concurrence Platform host set by `PLATFORM_API_URL` in `.env.platform.<env>` (for example `platform.api-staging.concurrence.com` for staging, `platform.api-us.concurrence.com` for US production).
 
 ## When to use
 

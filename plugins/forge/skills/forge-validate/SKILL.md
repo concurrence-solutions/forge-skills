@@ -1,6 +1,6 @@
 ---
 name: forge-validate
-description: Runs the local, no-auth pre-push validation gate over your Amigo entity JSON with `forge validate --entity-type <type> --env <env>` or `forge validate --all --env <env>`. Use when a forge binary is on PATH and the project has local/<env>/entity_data (or .env.platform.*), and the user asks to validate/check/lint local forge entities before a platform push, e.g. "check my forge entities", "validate my agent/context_graph/service JSON", or "is my local entity data valid before I push?".
+description: Validate local Concurrence entity JSON with the Forge CLI before a Platform push. Use when an engineer asks to check or lint an agent, graph, service, a single entity type, or the full local entity_data tree. The validation runs locally without workspace authentication.
 ---
 
 # Forge Validate

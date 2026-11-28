@@ -1,11 +1,11 @@
 ---
 name: forge-agent-design
-description: Design/scoping guide for Amigo agents — decides WHERE each piece of complexity belongs (deterministic function vs context-graph state vs isolated skill vs router vs multi-agent) before you build, and maps each choice onto a concrete forge entity/command. Use when scoping or structuring an Amigo agent; deciding function vs skill vs context-graph state; whether to route a concern out to an isolated sub-agent/skill; when a prompt or context-graph state has too many or conflicting instructions; asking "where should this complexity live"; or before running forge platform push/simulate to build/validate/deploy. Read this FIRST when scoping, then hand off to forge-build-agent, forge-validate, forge-sync, or forge-simulate.
+description: Design/scoping guide for Concurrence agents — decides WHERE each piece of complexity belongs (deterministic function vs context-graph state vs isolated skill vs router vs multi-agent) before you build, and maps each choice onto a concrete forge entity/command. Use when scoping or structuring a Concurrence agent; deciding function vs skill vs context-graph state; whether to route a concern out to an isolated sub-agent/skill; when a prompt or context-graph state has too many or conflicting instructions; asking "where should this complexity live"; or before running forge platform push/simulate to build/validate/deploy. Read this FIRST when scoping, then hand off to forge-build-agent, forge-validate, forge-sync, or forge-simulate.
 ---
 
 # Forge Agent Design — Where Should the Complexity Live?
 
-A field guide for scoping an Amigo agent *before* you build: decide where each piece of
+A field guide for scoping a Concurrence agent *before* you build: decide where each piece of
 complexity belongs, then place it in the forge entity that implements it. This is the
 read-first skill when scoping — it reasons about structure and then hands off to the
 command-running skills.

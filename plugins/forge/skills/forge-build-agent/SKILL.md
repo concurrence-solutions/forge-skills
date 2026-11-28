@@ -1,6 +1,6 @@
 ---
 name: forge-build-agent
-description: Stand up an Amigo agent or service end-to-end with the forge CLI, building entities in cascade order - functions (deterministic reducible work), a single-state context_graph, the agent (its identity/voice lives here), skills (must-be-exact bounded concerns), a service (wiring), and a pinned version-set. Use when a forge binary is on PATH and the user asks to build, stand up, scaffold, author, create, or wire an Amigo agent, service, context-graph, skill, or function - either directly on the Platform (forge platform ... create/register) or by editing JSON under local/<env>/entity_data and pushing it with forge platform push, then binding versions with forge platform version-set upsert.
+description: Build a Concurrence agent or service with the Forge CLI. Use when an engineer asks to scaffold or wire functions, a Context Graph, agent instructions, skills, a service, and a pinned version set. Supports direct Platform authoring and editing local entity JSON before a Forge push.
 ---
 
 # Forge Build Agent
@@ -11,7 +11,7 @@ The concrete "stand up an agent/service with forge" workflow. It builds entities
 
 Use this skill when the user says things like:
 
-- "Build / stand up / scaffold a new Amigo agent (or service) with forge."
+- "Build / stand up / scaffold a new Concurrence agent (or service) with forge."
 - "Create a context-graph / agent / skill / function on the Platform."
 - "Wire these into a service and pin the versions."
 - "I have JSON under `local/staging/entity_data` - push it and bind a version-set."

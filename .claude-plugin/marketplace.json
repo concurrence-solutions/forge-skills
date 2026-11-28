@@ -1,7 +1,7 @@
 {
   "name": "amigo-forge",
-  "owner": { "name": "Amigo", "email": "support@amigo.ai" },
-  "description": "Claude Code skills for driving the Amigo forge CLI.",
+  "owner": { "name": "Concurrence", "email": "support@amigo.ai" },
+  "description": "Claude Code skills for driving the Concurrence Forge CLI.",
   "plugins": [
     {
       "name": "forge",
