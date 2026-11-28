@@ -1,4 +1,4 @@
-# Authoring an Amigo skill (single model's system prompt + tools)
+# Authoring a Concurrence skill (single model's system prompt + tools)
 
 Companion to the `forge-build-agent` skill. Use this when you are writing a `skill`'s
 system prompt and defining its tools. The skill body has the cascade; this file is the
@@ -8,7 +8,7 @@ prompt-and-tools deep reference.
 
 ## What a skill is
 
-An Amigo **`skill` is a single model's system prompt plus its tools.** A skill runs on
+A Concurrence **`skill` is a single model's system prompt plus its tools.** A skill runs on
 **one** model. The skill default is `claude-sonnet-4-6`, but the platform also supports
 OpenAI and Google Gemini models — see "Choosing and configuring a model" below to pick and
 tune the model. So "authoring a skill well" is two jobs:

@@ -1,8 +1,6 @@
-# Amigo forge skills for Claude Code and Codex
+# Concurrence Forge skills for Claude Code and Codex
 
-Skills that let Claude Code or Codex drive the Amigo `forge` CLI for you - designing, building,
-validating, deploying, and simulation-testing Amigo agents on the Platform - automatically, based on
-what you ask.
+Use the Forge CLI from Claude Code or Codex to design agents, validate and deploy configuration, and run simulations on the Concurrence Platform.
 
 ## Prerequisites
 
@@ -13,6 +11,8 @@ what you ask.
 
 ## Install
 
+The marketplace appears as **Concurrence Forge** in Codex. Its installation ID is `amigo-forge` in both clients.
+
 ### Codex
 
 ```bash
@@ -20,7 +20,7 @@ what you ask.
 codex plugin marketplace add concurrence-solutions/forge-skills
 ```
 
-Then open Codex, run `/plugins`, choose the **Amigo Forge** marketplace, and install the `forge`
+Then open Codex, run `/plugins`, choose the **Concurrence Forge** marketplace, and install the `forge`
 plugin.
 
 ### Claude Code
@@ -55,7 +55,7 @@ List installed skills/plugins with `/plugins` in Codex or `/plugin` in Claude Co
 
 ## Skills
 
-Building an Amigo agent with the `forge` CLI, front to back:
+Building a Concurrence agent with the `forge` CLI, front to back:
 
 | Skill | Use it to… |
 |---|---|
@@ -89,7 +89,7 @@ claude plugin install forge@amigo-forge   # then /reload-plugins in open session
 # Codex
 codex plugin marketplace remove amigo-forge
 codex plugin marketplace add concurrence-solutions/forge-skills
-# then open /plugins, install forge from Amigo Forge, and start a new thread
+# then open /plugins, install forge from Concurrence Forge, and start a new thread
 ```
 
 If a project's `.claude/settings.json` (or your managed settings) has an `extraKnownMarketplaces`

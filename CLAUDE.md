@@ -1,8 +1,8 @@
 # CLAUDE.md - forge-skills
 
 This repo publishes the **public `amigo-forge` skill marketplace for Claude Code and Codex**:
-skills that let coding agents drive the Amigo **`forge` CLI** to design, build, validate, deploy,
-and simulation-test agents on the Amigo Platform. It does **not** contain the `forge` binary - the
+skills that let coding agents drive the Concurrence **`forge` CLI** to design, build, validate, deploy,
+and simulation-test agents on the Concurrence Platform. It does **not** contain the `forge` binary - the
 skills drive the binary the user already installed (from `agent-forge-go`).
 
 ## Layout

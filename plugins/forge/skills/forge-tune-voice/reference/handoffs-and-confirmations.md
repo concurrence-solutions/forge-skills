@@ -57,7 +57,7 @@ forge platform use-case bind <use-case-id> --service-id <service-id> --env test-
 
 **Removing a number from the phone line's list later is never re-checked against the service.** The service keeps the number, and nothing tells you. From then on, calls on that line are not offered it. A dynamic service offers only the approved destinations still on the list, and a service gets no transfer tool at all when none is left, when its after-hours line is off the list, or when its `forward_to` number is off it. A `fallback_to` off the list is refused when the platform hands a call to it, and the call ends. The next save that adds a number checks the whole block, so it is refused for the removed one. To retire a number, take it off the service first, then ask the line's owner to remove it from the list.
 
-**How to ask for a number.** Ask the phone line's owner to add it before you save or bind the service. For a phone line Amigo set up for you, ask your Amigo contact. Send:
+**How to ask for a number.** Ask the phone line's owner to add it before you save or bind the service. For a phone line Concurrence set up for you, ask your Concurrence contact. Send:
 
 - the use case id and its channel, `inbound_voice` or `outbound_voice` (a 422 names both), and whether the service takes inbound calls, outbound calls or both;
 - the number in E.164 format and the label you give it in `forwarding`;

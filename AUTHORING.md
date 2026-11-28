@@ -38,7 +38,7 @@ New skills go in `plugins/forge/skills/<name>/SKILL.md`. Put helper scripts unde
 
 ## Trigger descriptions
 
-The `description` frontmatter is the primary quality bar. Claude Code and Codex invoke skills semantically, so descriptions must name observable customer context instead of internal Amigo cues.
+The `description` frontmatter is the primary quality bar. Claude Code and Codex invoke skills semantically, so descriptions must name observable customer context instead of internal Concurrence cues.
 
 Good descriptions include concrete triggers such as:
 
