@@ -70,6 +70,7 @@ Say each respelling below as one smooth word. Never spell it out and never say t
 ```
 
 - Use plain syllable respellings, not IPA symbols, on `gpt_realtime`.
+- On the Grok families (`grok_voice`, `grok_duplex`), IPA works in the `replace` setting. Write it as bare IPA with stress marks, not in slashes. See `grok-duplex.md`.
 - Listen for the "th" sound, and for a capitalized syllable that is also a letter name. If either is said wrong, respell it.
 
 ## Add one term at a time

@@ -67,6 +67,14 @@ These save without an error and have no effect on a `grok_duplex` call:
 
 The family reads `forwarding`, `keyterms`, `declared_languages` and its own `grok_duplex` block. The block's `model`, `voice`, `speed`, `reasoning_effort`, `keyterms`, `language_hint` and `replace` work as they do on `grok_voice`. Pick the model and voice from `voice-families list` and `voice-families voices grok_duplex`. A `--body` write that names `grok_duplex` replaces the whole object, so copy it from the saved file and send every key back. `--family grok_duplex --model <model> --voice <voice>` keeps the block's other keys, `reply_language` and `safety_block` among them.
 
+### Write `replace` entries
+
+`replace` changes how a word is pronounced. This works the same way on `grok_voice`.
+
+- Each entry is a whole word, and matching ignores case.
+- A value is a plain respelling or IPA. For IPA, write bare IPA with stress marks, such as `{"Acmevex": "ˈækmɪˌvɛks"}`. Do not wrap it in slashes (`/ˈækmɪˌvɛks/`). The model vendor recommends bare IPA.
+- **Known issue:** the recorded transcript can show the replacement instead of the written word, and the vendor is working on a fix. Until it ships, do not base checks or summaries on the agent's spoken words. Use tool arguments and tool results, as `read-backs-and-pronunciation.md` (What the transcript holds) advises.
+
 ## Transfers
 
 - **The transfer line.** When the agent calls `forward_call`, the platform has the call say a short, fixed transfer line in the session voice before it dials, in English or Spanish. The agent is told to say nothing itself as it connects a caller. Do not give the agent a sentence of its own to say as it connects the caller.
