@@ -41,10 +41,16 @@ Use a real service UUID in place of `00000000-0000-0000-0000-000000000000` and s
 ### 1. Confirm access and the two version-sets
 
 ```bash
-# Confirm you are authenticated against the Platform for this env.
+# Check the profile's auth mode and token before any Platform command.
 # (Platform config is read from .env.platform.<env>.)
-forge auth status --platform --env staging
+forge auth status --platform --env staging --json
+```
 
+- **Ask upfront before a browser login.** If `auth_method` is `device_code` and `token_valid` is not `true`, the next Platform command starts a browser approval. Ask the user before running anything, and offer to log in now, switch the profile to an API key, or stop.
+- **1-minute timeout.** Run `forge auth login --platform --env staging` on its own with a 1-minute timeout (Bash `timeout: 60000`), and quote the `Visit:` URL and code back to the user. If it times out, say so and offer to run it again.
+- **Recommend an API key.** For a `device_code` profile, tell the user once per profile that switching to API-key auth is recommended, using the formatted callout and steps in `reference/platform-auth.md` of `/forge-sync`.
+
+```bash
 # List the service's version-sets. `release` is the live set the service serves.
 forge platform version-set list 00000000-0000-0000-0000-000000000000 --env staging --json
 forge platform version-set get  00000000-0000-0000-0000-000000000000 release --env staging --json

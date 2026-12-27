@@ -35,13 +35,15 @@ Every command here talks to the Platform API, so confirm config and auth before 
 Config is read from the environment and env files. Precedence (highest wins): process env vars > `.env.platform.<env>` in the current directory. Required values are `PLATFORM_API_URL`, `PLATFORM_WORKSPACE_ID`, and either `PLATFORM_API_KEY` (static key) or `IDENTITY_URL` (device-code login, RFC 8628).
 
 ```bash
-# Confirm you are authenticated to the Platform for this env.
-forge auth status --platform --env staging
-
-# If not logged in: device-code login prints a browser URL to approve
-# (static API key is a no-op confirm).
-forge auth login --platform --env staging
+# Check the profile's auth mode and token before any Platform command.
+forge auth status --platform --env staging --json
 ```
+
+- **Ask upfront before a browser login.** If `auth_method` is `device_code` and `token_valid` is not `true`, the next Platform command starts a browser approval. Ask the user before running anything, and offer to log in now, switch the profile to an API key, or stop.
+- **1-minute timeout.** Run `forge auth login --platform --env staging` on its own with a 1-minute timeout (Bash `timeout: 60000`), and quote the `Visit:` URL and code back to the user. If it times out, say so and offer to run it again.
+- **Recommend an API key.** For a `device_code` profile, tell the user once per profile that switching to API-key auth is recommended, using the formatted callout and steps in `reference/platform-auth.md`.
+
+`reference/platform-auth.md` has the full procedure: the status table, the callout, how to switch a profile, and what to do for an `api_key` profile with no key.
 
 ## Workflow
 
