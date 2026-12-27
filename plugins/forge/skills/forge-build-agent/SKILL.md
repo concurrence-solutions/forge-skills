@@ -47,7 +47,7 @@ Read-only first: run `list`/`get`/`status` and dry-run pushes before any mutatio
 
 ### Step 1 - Preflight (both paths)
 
-Config comes from an env file, not a profile store. The Platform reads `.env.platform.<env>` in the working directory (process env vars also apply). Confirm auth against the Platform identity service.
+Config comes from a forge profile (`forge platform config list`) or from `.env.platform.<env>` in the working directory (process env vars also apply). Confirm auth against the Platform identity service.
 
 ```bash
 # A .env.platform.staging in the cwd supplies the required config, e.g.:
@@ -63,11 +63,13 @@ Config comes from an env file, not a profile store. The Platform reads `.env.pla
 # file still names one, replace it with the matching platform.api-<region> and
 # identity.api-<region> .concurrence.com hosts (the old host served both API and identity).
 
-# Authenticate against the Platform identity service (device-code prints a browser URL;
-# a static PLATFORM_API_KEY is a no-op confirm)
-forge auth login --platform --env staging
-forge auth status --platform --env staging
+# Check the profile's auth mode and token before any Platform command.
+forge auth status --platform --env staging --json
 ```
+
+- **Ask upfront before a browser login.** If `auth_method` is `device_code` and `token_valid` is not `true`, the next Platform command starts a browser approval. Ask the user before running anything, and offer to log in now, switch the profile to an API key, or stop.
+- **1-minute timeout.** Run `forge auth login --platform --env staging` on its own with a 1-minute timeout (Bash `timeout: 60000`), and quote the `Visit:` URL and code back to the user. If it times out, say so and offer to run it again.
+- **Recommend an API key.** For a `device_code` profile, tell the user once per profile that switching to API-key auth is recommended, using the formatted callout and steps in `reference/platform-auth.md` of `/forge-sync`.
 
 Required config: `PLATFORM_API_URL`, `PLATFORM_WORKSPACE_ID`, and either `PLATFORM_API_KEY` (static) or `IDENTITY_URL` (device-code). You can also override the workspace per call with `--workspace <id>`.
 

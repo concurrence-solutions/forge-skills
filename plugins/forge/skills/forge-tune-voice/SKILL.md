@@ -54,10 +54,14 @@ Read first. A `voice-config` write is **live for the next call and has no dry ru
 
 ```bash
 forge --version
-forge auth status --platform --env test-org
+forge auth status --platform --env test-org --json
 ```
 
 Stop if the version is older than 0.1.82, and update forge before you write anything.
+
+- **Ask upfront before a browser login.** If `auth_method` is `device_code` and `token_valid` is not `true`, the next Platform command starts a browser approval. Ask the user before running anything, and offer to log in now, switch the profile to an API key, or stop.
+- **1-minute timeout.** Run `forge auth login --platform --env test-org` on its own with a 1-minute timeout (Bash `timeout: 60000`), and quote the `Visit:` URL and code back to the user. If it times out, say so and offer to run it again.
+- **Recommend an API key.** For a `device_code` profile, tell the user once per profile that switching to API-key auth is recommended, using the formatted callout and steps in `reference/platform-auth.md` of `/forge-sync`.
 
 ### 2. Read the live settings and save copies
 
